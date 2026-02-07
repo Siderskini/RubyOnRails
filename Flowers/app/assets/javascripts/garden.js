@@ -261,6 +261,7 @@
         cell.className = "grid-cell";
         cell.dataset.x = String(x);
         cell.dataset.y = String(y);
+        updateCellGeneTooltip(cell, state.grid[x][y]);
 
         image.className = "grid-flower-image";
         image.alt = state.grid[x][y][0];
@@ -289,6 +290,23 @@
     const image = cell.querySelector("img");
     image.alt = state.grid[x][y][0];
     image.src = imageSource(imageMap, state.grid[x][y][0]);
+    updateCellGeneTooltip(cell, state.grid[x][y]);
+  }
+
+  function updateCellGeneTooltip(cell, flower) {
+    const isPlanted = flower[0] !== "null";
+    cell.classList.toggle("planted", isPlanted);
+
+    if (!isPlanted) {
+      delete cell.dataset.geneTooltip;
+      cell.removeAttribute("title");
+      return;
+    }
+
+    const genes = flower[1] || "";
+    const tooltip = `Genes: ${genes}`;
+    cell.dataset.geneTooltip = tooltip;
+    cell.title = tooltip;
   }
 
   function imageSource(imageMap, key) {

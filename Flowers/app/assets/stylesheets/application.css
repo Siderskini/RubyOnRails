@@ -147,6 +147,7 @@ body {
   margin: 0;
   padding: 0;
   display: flex;
+  position: relative;
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -161,6 +162,37 @@ body {
   display: block;
   max-width: 100%;
   max-height: 100%;
+}
+
+.grid-cell.planted:hover::after,
+.grid-cell.planted:focus-visible::after {
+  content: attr(data-gene-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  background: rgba(20, 33, 56, 0.95);
+  color: #fff;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.65rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.grid-cell.planted:hover::before,
+.grid-cell.planted:focus-visible::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  border-width: 5px 4px 0 4px;
+  border-style: solid;
+  border-color: rgba(20, 33, 56, 0.95) transparent transparent transparent;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .disclaimer {
