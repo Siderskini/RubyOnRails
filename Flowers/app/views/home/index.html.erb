@@ -1,0 +1,59 @@
+<% content_for :title, "Flower Garden" %>
+
+<script id="flower-image-map" type="application/json"><%= raw(json_escape(flower_image_map.to_json)) %></script>
+
+<main
+  id="garden-root"
+  data-flowers-endpoint="<%= api_flowers_path %>"
+  data-child-endpoint="<%= api_child_path %>"
+>
+  <header class="page-header">
+    <h1>Flower Garden</h1>
+    <p>Plant flowers, water tiles, and advance the grid to simulate breeding with Mendelian genetics.</p>
+  </header>
+
+  <section class="garden-layout">
+    <aside class="control-panel">
+      <div class="mode-buttons">
+        <button id="water-button" class="mode-button active" type="button">Water</button>
+        <button id="remove-button" class="mode-button" type="button">Remove</button>
+      </div>
+
+      <h2>Select A Flower To Plant</h2>
+      <p class="panel-note">Search by species, color, or genes:</p>
+      <input id="search-input" class="search-input" type="text" placeholder="Search" />
+
+      <div class="flower-table-wrap">
+        <table class="flower-table">
+          <thead>
+            <tr>
+              <th>Species</th>
+              <th>Color</th>
+              <th>Genes</th>
+            </tr>
+          </thead>
+          <tbody id="flower-table-body"></tbody>
+        </table>
+      </div>
+    </aside>
+
+    <section class="garden-panel">
+      <div class="timeline-buttons">
+        <button id="rewind-button" class="action-button" type="button">Rewind</button>
+        <button id="advance-button" class="action-button" type="button">Advance</button>
+      </div>
+
+      <div id="garden-grid" class="garden-grid" aria-label="Flower grid"></div>
+
+      <div class="file-buttons">
+        <a id="save-link" class="action-button" download="garden" href="#">Save</a>
+        <label class="action-button file-label" for="load-input">Load</label>
+        <input id="load-input" type="file" hidden />
+      </div>
+
+      <p class="disclaimer">
+        Watered flowers reproduce every day. Child probabilities are based on Mendelian genetics.
+      </p>
+    </section>
+  </section>
+</main>

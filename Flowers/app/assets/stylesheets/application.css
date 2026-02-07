@@ -1,0 +1,179 @@
+:root {
+  --page-bg-top: #f2f7ff;
+  --page-bg-bottom: #dfe9ff;
+  --panel-bg: #ffffff;
+  --border: #cad4e6;
+  --text: #1e2b3f;
+  --primary: #2c5fb8;
+  --primary-dark: #244f98;
+  --soil: peru;
+  --water: skyblue;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--page-bg-top), var(--page-bg-bottom));
+}
+
+#garden-root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem 1rem;
+}
+
+.page-header {
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.page-header p {
+  margin-top: 0.4rem;
+}
+
+.garden-layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(250px, 360px) 1fr;
+}
+
+.control-panel,
+.garden-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(27, 44, 70, 0.08);
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mode-button,
+.action-button {
+  border: 0;
+  border-radius: 0.45rem;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+}
+
+.mode-button:hover,
+.action-button:hover {
+  background: var(--primary-dark);
+}
+
+.mode-button.active {
+  background: #123977;
+}
+
+.panel-note {
+  margin: 0.3rem 0 0.65rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+}
+
+.flower-table-wrap {
+  max-height: 520px;
+  overflow-y: auto;
+  margin-top: 0.7rem;
+}
+
+.flower-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.flower-table th,
+.flower-table td {
+  border: 1px solid var(--border);
+  text-align: left;
+  font-size: 0.85rem;
+  padding: 0.35rem;
+}
+
+.flower-table tbody tr {
+  cursor: pointer;
+}
+
+.flower-table tbody tr:hover {
+  background: #eef3ff;
+}
+
+.timeline-buttons,
+.file-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.file-label {
+  display: inline-block;
+}
+
+.garden-grid {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: repeat(8, 42px);
+  grid-template-rows: repeat(8, 42px);
+  gap: 0;
+  margin: 0 auto;
+}
+
+.grid-cell {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  background: var(--soil);
+}
+
+.grid-cell.watered {
+  background: var(--water);
+}
+
+.grid-flower-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 920px) {
+  .garden-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .flower-table-wrap {
+    max-height: 300px;
+  }
+}
